@@ -4,9 +4,35 @@ import streamlit as st
 from db import query, execute, friendly_error
 from auth import require_role
 
+from openai import OpenAI
+import argparse, os
+
 st.set_page_config(page_title="Grade Answers", page_icon="✅")
 st.title("✅ Grade Answers")
 account = require_role("teacher")
+
+openai_api_key = os.getenv("OPENAI_API_KEY")
+openai_api_base = "https://llm-api.arc.vt.edu/api/v1"
+
+client = OpenAI(
+    api_key=openai_api_key,
+    base_url=openai_api_base,
+)
+
+def query_llm(teacher_query, student_answers):
+    messages = [
+        {"role": "system", "content": "You are a smart search filter. "
+        "Read the TEACHER_QUERY and decide which objects in the STUDENT_ANSWERS object array match what the teacher is asking about. "
+        "Output a list of the progress_ids from the STUDENT_ANSWERS objects that match."},
+        {"role": "user", "content": f"TEACHER_QUERY: {teacher_query}, STUDENT_ANSWERS: {student_answers}"}
+    ]
+
+    response = client.chat.completions.create(
+        model="gpt-oss-120b",
+        messages=messages,
+    )
+    return response.choices[0].message.content
+
 
 # ---------------- SQL ----------------
 # Add Exercise stores "free response" (with a space), but older rows may use
@@ -81,6 +107,27 @@ except Exception as e:  # noqa: BLE001
 st.subheader(f"Free-response answers to review ({len(pending)})")
 if not pending:
     st.info("No free-response answers to review right now.")
+
+teachers_search = st.text_input("Filter student responses with a query")
+if teachers_search.strip():
+    # remove the student's names from the data being sent to the llm for confidentiality
+    pending_no_names = [
+        {key: value for key, value in item.items() if key != "name"}
+        for item in pending
+    ]
+    llm_response = query_llm(teachers_search, pending_no_names)
+
+    llm_filtered = [
+        item
+        for item in pending 
+        if item["progress_id"] in llm_response
+    ]
+
+    if not llm_filtered:
+        st.info("No free response answers found to match that query.")
+        st.stop()
+
+    pending = llm_filtered
 
 for row in pending:
     with st.container(border=True):
