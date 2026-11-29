@@ -1,0 +1,91 @@
+"progress_id","student_id","exercise_id","question_text","difficulty","submitted_answer","is_correct","attempt_number"
+21,17,2,"Explain what the word ""Proclivity"" means in your own words","medium","Proclivity means an instinctual inclination to do something.","f",1
+29,13,2,"Explain what the word ""Proclivity"" means in your own words","medium","A natural tendency to do something.","f",1
+30,13,2,"Explain what the word ""Proclivity"" means in your own words","medium","Something you are naturally drawn to.","f",2
+31,13,2,"Explain what the word ""Proclivity"" means in your own words","medium","A strong tendancy to act a certain way.","f",3
+32,16,2,"Explain what the word ""Proclivity"" means in your own words","medium","A habit or inclination toward a particular activity.","f",1
+33,16,2,"Explain what the word ""Proclivity"" means in your own words","medium","It means being forced to do something.","f",2
+34,16,2,"Explain what the word ""Proclivity"" means in your own words","medium","It does not mean an obligation; it means an inclination.","f",3
+35,19,2,"Explain what the word ""Proclivity"" means in your own words","medium","She has a proclivity for drawing whenever she is bored.","f",1
+36,19,2,"Explain what the word ""Proclivity"" means in your own words","medium","A talent that someone is born with.","f",2
+37,19,2,"Explain what the word ""Proclivity"" means in your own words","medium","I think it is a preference, but I am not sure.","f",3
+38,13,3,"Explain where the comma should go in this sentence and why","easy","A comma separates introductory words from the main clause.","f",1
+39,13,3,"Explain where the comma should go in this sentence and why","easy","I would put a comma after the introductory phrase if there is one.","f",2
+40,13,3,"Explain where the comma should go in this sentence and why","easy","A comma can separate items in a list.","f",3
+41,13,3,"Explain where the comma should go in this sentence and why","easy","Use a comma before a coordinating conjunction joining two independent clauses.","f",4
+42,13,3,"Explain where the comma should go in this sentence and why","easy","Put a comma between every two words.","f",5
+43,13,3,"Explain where the comma should go in this sentence and why","easy","A comma should always separate the subject from its verb.","f",6
+44,13,3,"Explain where the comma should go in this sentence and why","easy","Commas are used to make a sentence easier to read.","f",7
+45,13,3,"Explain where the comma should go in this sentence and why","easy","I need to see the sentence before deciding where the comma belongs.","f",8
+46,13,3,"Explain where the comma should go in this sentence and why","easy","I would put it wherever I pause when reading.","f",9
+47,13,3,"Explain where the comma should go in this sentence and why","easy","I dont know where the comma goes.","f",10
+16,11,6,"Explain how the author uses descriptive prose and imagery to create the setting in this passage","hard","The semicolon should go between the words ""that"" and ""however""","f",9
+48,16,6,"Explain how the author uses descriptive prose and imagery to create the setting in this passage","hard","Sensory details help readers imagine the surroundings.","f",1
+49,16,6,"Explain how the author uses descriptive prose and imagery to create the setting in this passage","hard","Visual imagery helps the reader picture the environment.","f",2
+50,16,6,"Explain how the author uses descriptive prose and imagery to create the setting in this passage","hard","Imagery means the author includes photographs.","f",3
+51,16,6,"Explain how the author uses descriptive prose and imagery to create the setting in this passage","hard","Descriptive prose tells us how the setting looks and feels.","f",4
+52,16,6,"Explain how the author uses descriptive prose and imagery to create the setting in this passage","hard","The setting is just where the story happens.","f",5
+53,21,6,"Explain how the author uses descriptive prose and imagery to create the setting in this passage","hard","Descriptions of sounds and smells make a place feel real.","f",1
+54,21,6,"Explain how the author uses descriptive prose and imagery to create the setting in this passage","hard","Word choice can create a gloomy or cheerful atmosphere.","f",2
+55,21,6,"Explain how the author uses descriptive prose and imagery to create the setting in this passage","hard","The author uses descriptive language to help establish the mood.","f",3
+56,21,6,"Explain how the author uses descriptive prose and imagery to create the setting in this passage","hard","I cannot identify specific details without seeing the passage.","f",4
+22,16,7,"Write a paragraph that uses three literary devices","hard","she was as quiet as a mouse.","f",1
+57,16,7,"Write a paragraph that uses three literary devices","hard","My backpack weighed a ton. The rain danced on the roof, and the street shone like a mirror.","f",2
+58,16,7,"Write a paragraph that uses three literary devices","hard","The stars were diamonds in the sky. The night was as cold as ice, and the branches reached for me.","f",3
+59,16,7,"Write a paragraph that uses three literary devices","hard","The dog ran as fast as the wind.","f",4
+60,16,7,"Write a paragraph that uses three literary devices","hard","The thunder went boom, the clouds were mountains, and I waited a million years for the storm to end.","f",5
+61,21,7,"Write a paragraph that uses three literary devices","hard","The wind whispered through the trees. The moon was a silver coin, and the lake was as smooth as glass.","f",1
+62,21,7,"Write a paragraph that uses three literary devices","hard","The classroom was a zoo. Papers flew like birds, and the clock complained all afternoon.","f",2
+63,21,7,"Write a paragraph that uses three literary devices","hard","I woke up early. I ate breakfast. I went to school.","f",3
+64,21,7,"Write a paragraph that uses three literary devices","hard","The bees buzzed beside the bright blue blossoms. The sun smiled down on us.","f",4
+65,21,7,"Write a paragraph that uses three literary devices","hard","I think a simile compares things, but I do not know how to write three devices.","f",5
+23,18,26,"Explain the word ""egregious"" in your own words","medium","Extremely and conspicuously bad, glaring, or outrageous.","f",1
+66,6,26,"Explain the word ""egregious"" in your own words","medium","Something that is extremely bad or unacceptable.","f",1
+67,6,26,"Explain the word ""egregious"" in your own words","medium","A really serious mistake that is difficult to ignore.","f",2
+68,6,26,"Explain the word ""egregious"" in your own words","medium","Something that is exceptionally good.","f",3
+69,6,26,"Explain the word ""egregious"" in your own words","medium","It means something is reely bad and shocking.","f",4
+70,6,26,"Explain the word ""egregious"" in your own words","medium","I think it describes something unusual, but I am not sure.","f",5
+71,18,26,"Explain the word ""egregious"" in your own words","medium","An action so terrible that it stands out from others.","f",2
+72,18,26,"Explain the word ""egregious"" in your own words","medium","Something that is bad.","f",3
+73,18,26,"Explain the word ""egregious"" in your own words","medium","A person who enjoys being around other people.","f",4
+74,18,26,"Explain the word ""egregious"" in your own words","medium","It does not just mean bad; it means shockingly bad.","f",5
+24,18,27,"Explain the word ""maelstrom"" in your own words","hard","A powerful, violent whirlpool sucking in objects within a given radius.","f",1
+75,6,27,"Explain the word ""maelstrom"" in your own words","hard","A violent whirlpool.","f",1
+76,6,27,"Explain the word ""maelstrom"" in your own words","hard","Water spinning powerfully around a central point.","f",2
+77,6,27,"Explain the word ""maelstrom"" in your own words","hard","A calm lake without any waves.","f",3
+78,6,27,"Explain the word ""maelstrom"" in your own words","hard","The crowd was caught in a maelstrom of panic after the announcement.","f",4
+79,6,27,"Explain the word ""maelstrom"" in your own words","hard","I dont know, maybe a type of storm.","f",5
+80,18,27,"Explain the word ""maelstrom"" in your own words","hard","A situation full of chaos and confusion.","f",2
+81,18,27,"Explain the word ""maelstrom"" in your own words","hard","A swirling mass that can pull things inward.","f",3
+82,18,27,"Explain the word ""maelstrom"" in your own words","hard","A very strong rainstorm.","f",4
+83,18,27,"Explain the word ""maelstrom"" in your own words","hard","It can describe turmoil, not just moving water.","f",5
+84,6,28,"Explain the word ""axiom"" in your own words","medium","A statement accepted as true without proof.","f",1
+85,6,28,"Explain the word ""axiom"" in your own words","medium","A principle that is taken for granted in a mathematical system.","f",2
+86,6,28,"Explain the word ""axiom"" in your own words","medium","A theorem that must be proven first.","f",3
+87,6,28,"Explain the word ""axiom"" in your own words","medium","A fact you dont need to prove within a system.","f",4
+88,6,28,"Explain the word ""axiom"" in your own words","medium","I think it is a mathematical rule, but I am unsure.","f",5
+89,18,28,"Explain the word ""axiom"" in your own words","medium","A basic assumption used as a starting point for reasoning.","f",1
+90,18,28,"Explain the word ""axiom"" in your own words","medium","A rule or belief that people accept as true.","f",2
+91,18,28,"Explain the word ""axiom"" in your own words","medium","A tool used to measure angles.","f",3
+92,18,28,"Explain the word ""axiom"" in your own words","medium","It is not a conclusion; it is a starting assumption.","f",4
+93,18,28,"Explain the word ""axiom"" in your own words","medium","I have never heard of this word.","f",5
+94,6,29,"Explain the word ""plethora"" in your own words","easy","A very large amount of something.","f",1
+95,6,29,"Explain the word ""plethora"" in your own words","easy","More than enough choices or resources.","f",2
+96,6,29,"Explain the word ""plethora"" in your own words","easy","A tiny amount of something.","f",3
+97,6,29,"Explain the word ""plethora"" in your own words","easy","It means lots and lots of stuff.","f",4
+98,6,29,"Explain the word ""plethora"" in your own words","easy","A group of people, I think.","f",5
+99,18,29,"Explain the word ""plethora"" in your own words","easy","An abundance or excess of something.","f",1
+100,18,29,"Explain the word ""plethora"" in your own words","easy","The library had a plethora of books to choose from.","f",2
+101,18,29,"Explain the word ""plethora"" in your own words","easy","A shortage of supplies.","f",3
+102,18,29,"Explain the word ""plethora"" in your own words","easy","Not a shortage, but an overwhelming supply.","f",4
+103,18,29,"Explain the word ""plethora"" in your own words","easy","An abundunce of things.","f",5
+104,6,30,"Explain the word ""tirade"" in your own words","medium","A long angry speech.","f",1
+105,6,30,"Explain the word ""tirade"" in your own words","medium","When someone goes on and on angrily about something.","f",2
+106,6,30,"Explain the word ""tirade"" in your own words","medium","A short friendly greeting.","f",3
+107,6,30,"Explain the word ""tirade"" in your own words","medium","A speech, but I do not know what kind.","f",4
+108,6,30,"Explain the word ""tirade"" in your own words","medium","Someone yelling and complaining for a long time.","f",5
+109,18,30,"Explain the word ""tirade"" in your own words","medium","An extended outburst of criticism or complaints.","f",1
+110,18,30,"Explain the word ""tirade"" in your own words","medium","The coach launched into a tirade about the missed practice.","f",2
+111,18,30,"Explain the word ""tirade"" in your own words","medium","A calm discussion between friends.","f",3
+112,18,30,"Explain the word ""tirade"" in your own words","medium","It is an angry rant, not a polite conversation.","f",4
+113,18,30,"Explain the word ""tirade"" in your own words","medium","I think it means a parade.","f",5

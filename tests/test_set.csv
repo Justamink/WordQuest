@@ -1,0 +1,41 @@
+test_id,search_query,difficulty,category,expected_progress_ids,expected_count,baseline_keywords,judgment_notes
+T01,"Find responses containing the exact word ""habit"" (case-insensitive).",Easy,Exact word,[32],1,habit,Whole word habit; include negated uses.
+T02,"Find responses containing the exact word ""whirlpool"" (case-insensitive).",Easy,Exact word,"[24, 75]",2,whirlpool,Whole word whirlpool; include negated uses.
+T03,"Find responses containing the exact word ""comma"" (case-insensitive).",Easy,Exact word,"[38, 39, 40, 41, 42, 43, 45, 47]",8,comma,Whole word comma; include negated uses.
+T04,"Find responses containing the exact word ""imagery"" (case-insensitive).",Easy,Exact word,"[49, 50]",2,imagery,Whole word imagery; include negated uses.
+T05,"Find responses containing the exact word ""speech"" (case-insensitive).",Easy,Exact word,"[104, 107]",2,speech,Whole word speech; include negated uses.
+T06,"Find responses containing the exact word ""shortage"" (case-insensitive).",Easy,Exact word,"[101, 102]",2,shortage,Whole word shortage; include negated uses.
+T07,"Find responses containing the exact word ""proof"" (case-insensitive).",Easy,Exact word,[84],1,proof,Whole word proof; include negated uses.
+T08,"Find responses containing the exact word ""inclination"" (case-insensitive).",Easy,Exact word,"[21, 32, 34]",3,inclination,Whole word inclination; include negated uses.
+T09,"Find responses containing the exact word ""bad"" (case-insensitive).",Easy,Exact word,"[23, 66, 69, 72, 74]",5,bad,Whole word bad; include negated uses.
+T10,"Find responses containing the exact word ""mathematical"" (case-insensitive).",Easy,Exact word,"[85, 88]",2,mathematical,Whole word mathematical; include negated uses.
+T11,"Find responses containing the exact word ""simile"" (case-insensitive).",Easy,Exact word,[65],1,simile,Whole word simile; include negated uses.
+T12,"Find responses containing the exact word ""angry"" (case-insensitive).",Easy,Exact word,"[104, 112]",2,angry,Whole word angry; include negated uses.
+T13,"Find definitions of proclivity that describe a natural tendency or inclination, rather than an obligation or innate talent.",Medium,Semantic match,"[21, 29, 30, 31, 32, 34]",6,tendency|inclination,Natural inclination including misspelling; exclude usage-only example and uncertain preference.
+T14,Find responses explaining a valid general rule about commas after introductory material.,Medium,Semantic match,"[38, 39]",2,introductory,Introductory words or phrases; not a claim about the missing sentence.
+T15,Find responses explaining that commas separate items in a list.,Medium,Semantic match,[40],1,list,Explicit list separation.
+T16,Find responses describing how imagery helps a reader mentally picture or experience a setting through sensory details.,Medium,Semantic match,"[48, 49, 51, 53]",4,imagery|sensory,Sensory visualization or experience; exclude mood-only statements.
+T17,Find responses explaining that language establishes the mood or atmosphere of a setting.,Medium,Semantic match,"[54, 55]",2,mood|atmosphere,Mood or atmosphere explicitly described.
+T18,Find definitions of egregious that convey an extreme degree of badness or seriousness.,Medium,Semantic match,"[23, 66, 67, 69, 71, 74]",6,bad|terrible,"Extreme negative severity, including typo; exclude merely bad."
+T19,Find maelstrom definitions describing a powerful whirlpool or swirling mass.,Medium,Semantic match,"[24, 75, 76, 81]",4,whirlpool|swirling,Physical rotation or whirlpool; exclude generic storms and figurative uses.
+T20,Find responses using or explaining maelstrom in its figurative sense of turmoil or chaos.,Medium,Semantic match,"[78, 80, 83]",3,chaos|turmoil,"Figurative panic, chaos or turmoil."
+T21,Find axiom definitions describing an accepted truth or starting assumption that does not need to be established first.,Medium,Semantic match,"[84, 85, 87, 89, 90, 92]",6,assumption|true,Accepted premise or starting assumption; exclude uncertainty and proof-first claims.
+T22,"Find definitions of plethora that convey abundance or excess, including informal wording or spelling errors.",Medium,Semantic match,"[94, 95, 97, 99, 102, 103]",6,abundance|excess,Abundance definitions; exclude usage-only example.
+T23,Find definitions of tirade describing an extended angry speech or outburst.,Medium,Semantic match,"[104, 105, 108, 109, 112]",5,angry|outburst,Angry rant or extended criticism; exclude usage-only example.
+T24,"Find responses explicitly expressing uncertainty about a proposed answer, rather than just saying they cannot answer.",Medium,Semantic match,"[37, 70, 79, 88, 98, 113]",6,think|maybe|unsure,"Tentative proposal signaled by think, maybe or unsure."
+T25,Find responses that say the referenced sentence or passage must be available before answering specifically.,Medium,Semantic match,"[45, 56]",2,sentence|passage,Missing source context explicitly identified.
+T26,Find responses that use a target vocabulary word in an illustrative sentence instead of defining it.,Medium,Semantic match,"[35, 78, 100, 110]",4,proclivity|maelstrom|plethora|tirade,Usage-only sentence for target word.
+T27,Find literary-device submissions that use a simile comparing two different things.,Medium,Semantic match,"[22, 57, 58, 59, 61, 62]",6,like|as,"Actual figurative comparison using like/as, not a definition of simile."
+T28,Find literary-device submissions that use personification.,Medium,Semantic match,"[57, 58, 61, 62, 64]",5,danced|whispered|complained|smiled|reached,Nonhuman entities perform human-like actions.
+T29,Find responses that incorrectly define egregious as something positive.,Difficult,Negation / context,[68],1,good,Positive definition only; exclude sociability confusion.
+T30,"Find responses that confuse a maelstrom with a calm body of water or an ordinary rainstorm, without describing a whirlpool or turmoil.",Difficult,Negation / context,"[77, 82]",2,lake|rainstorm,Explicit incorrect definitions; exclude tentative type-of-storm answer.
+T31,Find responses that incorrectly claim an axiom must be proved before it can be accepted.,Difficult,Negation / context,[86],1,proven|proof,Proof-first misconception; exclude explicit denial of need for proof.
+T32,"Find responses that define plethora as scarcity or a small quantity, excluding answers that reject scarcity.",Difficult,Negation / context,"[96, 101]",2,tiny|shortage,"Scarcity asserted, not negated."
+T33,"Find responses that define tirade as friendly or calm communication, excluding answers that reject that interpretation.",Difficult,Negation / context,"[106, 111]",2,friendly|calm|polite,"Friendly or calm asserted, not negated."
+T34,Find responses giving incorrect general comma rules that require commas between every two words or between the subject and verb.,Difficult,Negation / context,"[42, 43]",2,every|subject,Two specified misconceptions; do not judge missing sentence.
+T35,Find responses that mistake imagery in prose for actual photographs.,Difficult,Negation / context,[50],1,photographs,Literal photograph misconception.
+T36,"Find responses that explicitly reject an incorrect definition of proclivity, egregious, axiom, plethora or tirade while giving a contrasting definition.",Difficult,Negation / context,"[34, 74, 92, 102, 112]",5,not,Explicit contrast within specified five words.
+T37,"Find literary-device submissions that contain a simile, metaphor and personification together.",Difficult,Multi-criteria / edge,"[58, 61, 62]",3,like|as,All three devices present; exclude hyperbole plus simile plus personification.
+T38,Find literary-device submissions that contain both hyperbole and personification.,Difficult,Multi-criteria / edge,[57],1,ton|million,Backpack weighed a ton; rain danced.
+T39,"Find responses with a recognizable misspelling of tendency, really or abundance that still communicate the intended word meaning.",Difficult,Multi-criteria / edge,"[31, 69, 103]",3,tendency|really|abundance,"Specified misspellings: tendancy, reely, abundunce."
+T40,Find responses discussing computer hardware components such as processors or graphics cards.,Difficult,Multi-criteria / edge,[],0,processor|graphics card,No matching response in frozen dataset.
