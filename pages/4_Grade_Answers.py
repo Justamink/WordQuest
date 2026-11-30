@@ -126,14 +126,25 @@ with input_col:
         label_visibility="collapsed",
         key=f"teachers_search_{account['teacher_id']}",
     )
+
     if teachers_search.strip():
-        # remove the student's names from the data being sent to the llm for confidentiality
+        # only send progress IDs and student responses to the llm
         pending_no_names = [
-            {key: value for key, value in item.items() if key != "name"}
+            {key: value for key, value in item.items()
+            if key in ("progress_id", "submitted_answer")}
             for item in pending
         ]
 
         llm_response = query_llm(teachers_search, pending_no_names)
+
+    # if teachers_search.strip():
+    #     # remove the student's names from the data being sent to the llm for confidentiality
+    #     pending_no_names = [
+    #         {key: value for key, value in item.items() if key != "name"}
+    #         for item in pending
+    #     ]
+
+    #     llm_response = query_llm(teachers_search, pending_no_names)
 
         llm_filtered = [
             item
