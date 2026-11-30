@@ -5,7 +5,7 @@ from db import query, execute, friendly_error
 from auth import require_role
 
 from openai import OpenAI
-import argparse, os
+import json, os
 
 st.set_page_config(page_title="Grade Answers", page_icon="✅")
 st.title("✅ Grade Answers")
@@ -23,7 +23,9 @@ def query_llm(teacher_query, student_answers):
     messages = [
         {"role": "system", "content": "You are a smart search filter. "
         "Read the TEACHER_QUERY and decide which objects in the STUDENT_ANSWERS object array match what the teacher is asking about. "
-        "Output a list of the progress_ids from the STUDENT_ANSWERS objects that match."},
+        "Output a list of the progress_ids from the STUDENT_ANSWERS objects that match."
+        "Return your answer in JSON structure following this format: {reasoning : <YOUR_MODEL_REASONING_HERE>, output : <YOUR_OUTPUT>}"
+        "IMPORTANT: <YOUR_OUTPUT> must be parsable as a python list"},
         {"role": "user", "content": f"TEACHER_QUERY: {teacher_query}, STUDENT_ANSWERS: {student_answers}"}
     ]
 
@@ -31,7 +33,13 @@ def query_llm(teacher_query, student_answers):
         model="gpt-oss-120b",
         messages=messages,
     )
-    return response.choices[0].message.content
+    print(f"RESPONSE: {response}")
+    try:
+        json_output = json.loads(response.choices[0].message.content)
+        print(f"JSON OUTPUT: {json_output}")
+        return json_output["output"]
+    except json.JSONDecodeError as e:
+        return {}
 
 
 # ---------------- SQL ----------------
@@ -108,26 +116,40 @@ st.subheader(f"Free-response answers to review ({len(pending)})")
 if not pending:
     st.info("No free-response answers to review right now.")
 
-teachers_search = st.text_input("Filter student responses with a query")
-if teachers_search.strip():
-    # remove the student's names from the data being sent to the llm for confidentiality
-    pending_no_names = [
-        {key: value for key, value in item.items() if key != "name"}
-        for item in pending
-    ]
-    llm_response = query_llm(teachers_search, pending_no_names)
+st.markdown("Filter student responses with a query")
+input_col, icon_col = st.columns([8, 1])
+llm_response = []
 
-    llm_filtered = [
-        item
-        for item in pending 
-        if item["progress_id"] in llm_response
-    ]
+with input_col:
+    teachers_search = st.text_input(
+        "Filter student responses with a query",
+        label_visibility="collapsed",
+        key=f"teachers_search_{account['teacher_id']}",
+    )
+    if teachers_search.strip():
+        # remove the student's names from the data being sent to the llm for confidentiality
+        pending_no_names = [
+            {key: value for key, value in item.items() if key != "name"}
+            for item in pending
+        ]
 
-    if not llm_filtered:
-        st.info("No free response answers found to match that query.")
-        st.stop()
+        llm_response = query_llm(teachers_search, pending_no_names)
 
-    pending = llm_filtered
+        llm_filtered = [
+            item
+            for item in pending 
+            if item["progress_id"] in llm_response
+        ]
+
+        if not llm_filtered:
+            st.info("No free response answers found that match that query.")
+            # st.stop()
+            pending = []
+
+        pending = llm_filtered
+
+with icon_col:
+    st.button("ℹ️", help=f"StudentProgress IDs returned: {llm_response}")
 
 for row in pending:
     with st.container(border=True):
