@@ -14,9 +14,22 @@ from openai import OpenAI
 TEST_DIR = Path(__file__).resolve().parent
 MODEL = "gpt-oss-120b"
 BASE_URL = "https://llm-api.arc.vt.edu/api/v1"
-SYSTEM_PROMPT = (
+CONDITION_B_PROMPT = (
     "You are a smart search filter. "
     "Read the TEACHER_QUERY and decide which objects in the STUDENT_ANSWERS object array match what the teacher is asking about. "
+    "Output a list of the progress_ids from the STUDENT_ANSWERS objects that match."
+    "Return your answer in JSON structure following this format: {reasoning : <YOUR_MODEL_REASONING_HERE>, output : <YOUR_OUTPUT>}"
+    "IMPORTANT: <YOUR_OUTPUT> must be parsable as a python list"
+)
+
+CONDITION_C_PROMPT = (
+    "You are a smart search filter. "
+    "Read the TEACHER_QUERY and decide which objects in the STUDENT_ANSWERS object array match what the teacher is asking about. "
+    "STUDENT_ANSWERS contains both the question the student is answering and the student's answer to that question. Consider the question" 
+    "when determining if the student's answer meets the teacher's query."
+    "When filtering, consider the meaning of the student's answer with respect to the context of the question"
+    "When filtering, consider the student's possibe use of synonymns and misspellings."
+    "When filtering, consider possible misconceptions that might arise from the question_text."
     "Output a list of the progress_ids from the STUDENT_ANSWERS objects that match."
     "Return your answer in JSON structure following this format: {reasoning : <YOUR_MODEL_REASONING_HERE>, output : <YOUR_OUTPUT>}"
     "IMPORTANT: <YOUR_OUTPUT> must be parsable as a python list"
@@ -28,9 +41,14 @@ def read_csv(filename):
         return list(csv.DictReader(file))
 
 
-def query_llm(client, teacher_query, student_answers):
+def query_llm(client, teacher_query, student_answers, condition):
+    llm_prompt = ""
+    if (condition == "C"):
+        llm_prompt = CONDITION_C_PROMPT
+    else:   # default to condition B
+        llm_prompt = CONDITION_B_PROMPT
     messages = [
-        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "system", "content": llm_prompt},
         {"role": "user", "content": f"TEACHER_QUERY: {teacher_query}, STUDENT_ANSWERS: {student_answers}"},
     ]
     response = client.chat.completions.create(model=MODEL, messages=messages)
@@ -43,11 +61,20 @@ def query_llm(client, teacher_query, student_answers):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--limit", type=int, choices=[1, 20, 40], default=1)
+    parser.add_argument("--condition", type=str, choices=["B", "C"], default="B")
     args = parser.parse_args()
     responses = read_csv("test_responses.csv")
     cases = read_csv("test_set.csv")
     answers = [{"progress_id": int(row["progress_id"]),
-                "submitted_answer": row["submitted_answer"]} for row in responses]
+                    "submitted_answer": row["submitted_answer"]} for row in responses]
+    if (args.condition == "C"):
+        answers = [{"progress_id": int(row["progress_id"]),
+                            "submitted_answer": row["submitted_answer"],
+                            "question_text": row["question_text"]} for row in responses]
+    
+    questions_and_answers = [{"progress_id": int(row["progress_id"]),
+                    "submitted_answer": row["submitted_answer"],
+                    "question_text": row["question_text"]} for row in responses]
     valid_ids = {row["progress_id"] for row in answers}
     if len(answers) != 90 or len(valid_ids) != 90 or len(cases) != 40:
         raise ValueError("Expected 90 unique responses and 40 test cases")
@@ -69,7 +96,7 @@ def main():
         raise RuntimeError("OPENAI_API_KEY is missing from your environment")
     client = OpenAI(api_key=key, base_url=BASE_URL, timeout=120, max_retries=0)
     fields = ["test_id", "condition", "difficulty", "search_query", "expected_progress_ids", "actual_progress_ids", "passed", "latency_seconds", "missing_ids", "extra_ids", "error"]
-    path = TEST_DIR / f"results_B_{args.limit}.csv"
+    path = TEST_DIR / f"results_{args.condition}_{args.limit}.csv"
     passed_count = 0
     error_count = 0
     latencies = []
@@ -82,7 +109,7 @@ def main():
             error = ""
             start = time.perf_counter()
             try:
-                actual = set(query_llm(client, case["search_query"], answers))
+                actual = set(query_llm(client, case["search_query"], answers, args.condition))
                 if not actual <= valid_ids:
                     error = "Unknown progress IDs returned"
             except Exception as exc:
@@ -93,7 +120,7 @@ def main():
             error_count += bool(error)
             if not error:
                 latencies.append(elapsed)
-            writer.writerow(dict(test_id=case["test_id"], condition="B", difficulty=case["difficulty"], search_query=case["search_query"], expected_progress_ids=json.dumps(sorted(expected)), actual_progress_ids=json.dumps(sorted(actual)) if actual is not None else "", passed=passed, latency_seconds=round(elapsed, 4), missing_ids=json.dumps(sorted(expected - actual)) if actual is not None else "", extra_ids=json.dumps(sorted(actual - expected)) if actual is not None else "", error=error))
+            writer.writerow(dict(test_id=case["test_id"], condition=args.condition, difficulty=case["difficulty"], search_query=case["search_query"], expected_progress_ids=json.dumps(sorted(expected)), actual_progress_ids=json.dumps(sorted(actual)) if actual is not None else "", passed=passed, latency_seconds=round(elapsed, 4), missing_ids=json.dumps(sorted(expected - actual)) if actual is not None else "", extra_ids=json.dumps(sorted(actual - expected)) if actual is not None else "", error=error))
             file.flush()
             print(f"{case['test_id']}: {'ERROR' if error else 'PASS' if passed else 'FAIL'} ({elapsed:.2f}s)")
             if error:
