@@ -1,2 +1,2 @@
 test_id,condition,difficulty,search_query,expected_progress_ids,actual_progress_ids,passed,latency_seconds,missing_ids,extra_ids,error
-T01,B,Easy,"Find responses containing the exact word ""habit"" (case-insensitive).",[32],[32],True,2.9518,[],[],
+T01,B,Easy,"Find responses containing the exact word ""habit"" (case-insensitive).",[32],,False,0.3853,,,PermissionDeniedError: Error code: 403
